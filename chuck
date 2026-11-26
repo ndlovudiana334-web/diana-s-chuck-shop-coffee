@@ -1,0 +1,46 @@
+# Good Coffee shop
+
+print("Hello, welcome to Good Coffee!")
+
+name = input("What is your name? ").strip()
+
+if name.lower() == "ben":
+    answer = input("Are you evil: ").strip().lower()
+    if answer == "yes":
+        print("You're not welcome, evil Ben! Go out.")
+        raise SystemExit
+
+    print("Oh, you're the good Ben. Come in, please!")
+else:
+    print("Hello,", name, "thank you so much for coming!")
+
+menu = "Black coffee, Espresso, Latte, Tea"
+print(name, "what would you like from our menu today?")
+print("Here is what we are serving:\n", menu)
+
+order = input("Your order: ").strip()
+prices = {
+    "black coffee": 8,
+    "espresso": 6,
+    "latte": 5,
+    "tea": 3,
+}
+
+price = prices.get(order.lower())
+if price is None:
+    print("Sorry, we don't serve that.")
+    raise SystemExit
+
+while True:
+    try:
+        quantity = int(input("How many would you like?\n"))
+        if quantity <= 0:
+            print("Please enter a quantity greater than zero.")
+            continue
+        break
+    except ValueError:
+        print("Please enter a whole number.")
+
+total = price * quantity
+print("Thank you. Your total is: $" + str(total))
+print("OK", name, "we will have your", quantity, order + "'s", "ready.")
